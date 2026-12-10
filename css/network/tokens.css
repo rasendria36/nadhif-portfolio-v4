@@ -1,0 +1,203 @@
+:root {
+  color-scheme: light;
+
+  /* Figma Design System Core Colors (brands/figma/DESIGN.md) */
+  --color-primary: #000000;
+  --color-on-primary: #ffffff;
+  --color-ink: #000000;
+  --color-canvas: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-inverse-canvas: #000000;
+  --color-inverse-ink: #ffffff;
+  --color-on-inverse-soft: rgba(255, 255, 255, 0.16);
+  --color-on-inverse-soft-hover: rgba(255, 255, 255, 0.26);
+  --color-navy-tile: rgba(255, 255, 255, 0.07);
+  --color-navy-tile-border: rgba(255, 255, 255, 0.16);
+  --color-navy-canvas: #171530;
+  --color-navy-pill-active-bg: #ffffff;
+  --color-navy-pill-active-ink: #0d0d10;
+  --color-navy-border-hover: rgba(255, 255, 255, 0.28);
+  --color-hairline: #e6e6e6;
+  --color-hairline-soft: #f1f1f1;
+  --color-surface-soft: #f7f7f5;
+  --color-hover-tint: rgba(0, 0, 0, 0.05);
+  --color-block-border: transparent;
+
+  /* Figma Saturated Pastel & Inverse Story Color Blocks */
+  --color-block-lime: #dceeb1;
+  --color-block-lilac: #c5b0f4;
+  --color-block-cream: #f4ecd6;
+  --color-block-pink: #efd4d4;
+  --color-block-mint: #c8e6cd;
+  --color-block-coral: #f3c9b6;
+  --color-block-navy: #1f1d3d;
+
+  /* FigJam Sticky Notes & Pastel Badges */
+  --color-sticky-lime: #dceeb1;
+  --color-sticky-lilac: #c5b0f4;
+  --color-sticky-coral: #f3c9b6;
+  --color-sticky-ink: #000000;
+  --color-badge-mint-bg: #c8e6cd;
+  --color-badge-mint-ink: #000000;
+  --color-badge-cream-bg: #f4ecd6;
+  --color-badge-cream-ink: #000000;
+  --color-badge-pink-bg: #efd4d4;
+  --color-badge-pink-ink: #000000;
+  --color-badge-lilac-bg: #c5b0f4;
+  --color-badge-lilac-ink: #000000;
+  --color-badge-lime-bg: #dceeb1;
+  --color-badge-lime-ink: #000000;
+
+  /* Single-Shot Promo, Semantic & Selection Tokens */
+  --color-accent-magenta: #ff3d8b;
+  --color-accent-magenta-deep: #d61c6b;
+  --color-on-magenta: #ffffff;
+  --color-semantic-success: #1ea64a;
+  --color-overlay-scrim: rgba(0, 0, 0, 0.6);
+  --color-selection-bg: #dceeb1;
+  --color-selection-ink: #000000;
+
+  /* Typography */
+  --font-sans: "Inter", "SF Pro Display", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --color-cert-frame-bg: #f7f7f5;
+
+  /* Radius Scale */
+  --rounded-xs: 2px;
+  --rounded-sm: 6px;
+  --rounded-md: 8px;
+  --rounded-lg: 24px;
+  --rounded-xl: 32px;
+  --rounded-pill: 50px;
+  --rounded-full: 9999px;
+
+  /* Spacing System */
+  --space-hair: 1px;
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  --space-section: 96px;
+
+  /* Container & Layout */
+  --container-max: 1280px;
+  --gutter: 48px;
+  --nav-height: 64px;
+
+  /* Elevation & Motion */
+  --color-flip-backdrop: #ebebf0;
+  --color-dock-bg: rgba(255, 255, 255, 0.88);
+  --color-dock-border: rgba(0, 0, 0, 0.12);
+  --shadow-dock: 0 12px 32px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-nav: 0 2px 12px rgba(0, 0, 0, 0.05);
+  --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-sticky-hover: 0 10px 24px rgba(0, 0, 0, 0.1);
+  --shadow-modal: 0 24px 48px rgba(0, 0, 0, 0.22);
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --dur-panel: 260ms;
+  --dur-long: 360ms;
+  --dur-reveal: 560ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Z-index Scale */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-nav: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Monochrome Chrome (Dark) */
+  --color-primary: #f5f5f7;
+  --color-on-primary: #0d0d10;
+  --color-ink: #f5f5f7;
+  --color-canvas: #0d0d10;
+  --color-surface-elevated: #16161b;
+  --color-surface-soft: #1b1b21;
+  --color-inverse-canvas: #14141a;
+  --color-inverse-ink: #f5f5f7;
+  --color-on-inverse-soft: rgba(255, 255, 255, 0.12);
+  --color-on-inverse-soft-hover: rgba(255, 255, 255, 0.22);
+  --color-navy-tile: rgba(255, 255, 255, 0.06);
+  --color-navy-tile-border: rgba(255, 255, 255, 0.14);
+  --color-navy-canvas: #171530;
+  --color-navy-border-hover: rgba(255, 255, 255, 0.28);
+  --color-hairline: #2a2a33;
+  --color-hairline-soft: #22222a;
+  --color-hover-tint: rgba(255, 255, 255, 0.08);
+  --color-cert-frame-bg: #1b1b21;
+  --color-block-border: rgba(255, 255, 255, 0.09);
+
+  /* Deep-Tinted Dark Story Color Blocks (Figma color rhythm preserved) */
+  --color-block-lime: #1e2917;
+  --color-block-lilac: #231d36;
+  --color-block-cream: #252118;
+  --color-block-pink: #2f1d23;
+  --color-block-mint: #182b20;
+  --color-block-coral: #2f201a;
+  --color-block-navy: #1b1838;
+
+  /* FigJam Sticky Notes (luminous pastel paper on dark board) */
+  --color-sticky-lime: #cfe59b;
+  --color-sticky-lilac: #bda5f0;
+  --color-sticky-coral: #eebca6;
+  --color-sticky-ink: #111114;
+
+  /* Dark Jewel Pill Badges (high contrast > 10:1) */
+  --color-badge-mint-bg: #182d20;
+  --color-badge-mint-ink: #b8ecc3;
+  --color-badge-cream-bg: #2d2719;
+  --color-badge-cream-ink: #f4e5be;
+  --color-badge-pink-bg: #311e24;
+  --color-badge-pink-ink: #f5cfd3;
+  --color-badge-lilac-bg: #271f3b;
+  --color-badge-lilac-ink: #d6c6fb;
+  --color-badge-lime-bg: #232f17;
+  --color-badge-lime-ink: #d8ecaa;
+
+  /* Promo, Semantic & Selection */
+  --color-accent-magenta: #d61c6b;
+  --color-accent-magenta-deep: #b8155b;
+  --color-on-magenta: #ffffff;
+  --color-semantic-success: #34d067;
+  --color-overlay-scrim: rgba(0, 0, 0, 0.78);
+  --color-selection-bg: #c5b0f4;
+  --color-selection-ink: #0d0d10;
+
+  /* Elevation */
+  --color-flip-backdrop: #07090f;
+  --color-dock-bg: rgba(22, 22, 27, 0.88);
+  --color-dock-border: rgba(255, 255, 255, 0.16);
+  --shadow-dock: 0 14px 36px rgba(0, 0, 0, 0.56), 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-nav: 0 2px 16px rgba(0, 0, 0, 0.45);
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.38);
+  --shadow-sticky-hover: 0 12px 28px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 28px 60px rgba(0, 0, 0, 0.65);
+}
+
+@media (max-width: 960px) {
+  :root {
+    --gutter: 24px;
+    --space-section: 72px;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --gutter: 16px;
+    --space-section: 56px;
+  }
+}

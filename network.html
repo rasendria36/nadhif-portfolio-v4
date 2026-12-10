@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="id" data-page="network">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Nadhif Wira Rasendria | Portofolio Network</title>
+  <meta name="description" content="Personal Portfolio dan Digital CV Nadhif Wira Rasendria, mahasiswa D4 Teknik Telekomunikasi Politeknik Negeri Semarang bidang jaringan, fiber optik FTTH, NOC, IoT, RF, dan web database.">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        var theme = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/network/styles.css">
+  <link rel="stylesheet" href="./css/side-flip.css">
+  <script>
+    (function () {
+      var fromSideIntent = false;
+      try {
+        var raw = sessionStorage.getItem('side-flip-intent');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          sessionStorage.removeItem('side-flip-intent');
+          if (parsed && parsed.to === 'network' && Date.now() - parsed.ts < 5000) {
+            fromSideIntent = true;
+          }
+        }
+      } catch (err) {}
+
+      var shouldFlip = fromSideIntent;
+      try {
+        var act = window.navigation && navigation.activation;
+        var navType = act ? act.navigationType : '';
+        if (navType === 'reload' || navType === 'replace') {
+          shouldFlip = false;
+        } else if (!shouldFlip && act && act.from && act.from.url) {
+          var fromPath = new URL(act.from.url).pathname;
+          shouldFlip = /\/$|\/index\.html$/.test(fromPath);
+        }
+      } catch (err2) {}
+
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if ('onpagereveal' in window) {
+        if (shouldFlip && !reducedMotion) {
+          document.documentElement.classList.add('is-side-flip-arrival');
+        }
+        window.addEventListener('pagereveal', function (e) {
+          if (!e.viewTransition || !shouldFlip) {
+            document.documentElement.classList.remove('is-side-flip-arrival');
+            if (e.viewTransition && !shouldFlip) {
+              e.viewTransition.skipTransition();
+            }
+          }
+        });
+      } else if (shouldFlip && !reducedMotion) {
+        document.documentElement.classList.add('is-fallback-flip-in');
+        window.setTimeout(function () {
+          document.documentElement.classList.remove('is-fallback-flip-in');
+        }, 420);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Langsung ke konten utama</a>
+
+  <header class="top-nav">
+    <div class="container nav-inner">
+      <a href="#profile" class="wordmark brand-link" aria-label="Kembali ke awal halaman">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="./assets/favicon.png" alt="" class="brand-mark-img" width="34" height="34">
+        </span>
+        <span class="brand-name">Nadhif Wira Rasendria</span>
+      </a>
+
+      <nav class="side-switch" aria-label="Pilih sisi portofolio">
+        <a href="./index.html?side=creative"><span class="side-dot" aria-hidden="true"></span><span>Creative</span></a>
+        <a href="./network.html" aria-current="page"><span class="side-dot" aria-hidden="true"></span><span>Network</span></a>
+      </nav>
+
+      <nav class="nav-bar" aria-label="Navigasi utama">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <ul class="nav-links">
+          <li><a href="#about">Profil</a></li>
+          <li><a href="#education">Pendidikan</a></li>
+          <li><a href="#skills">Keahlian</a></li>
+          <li><a href="#organization">Organisasi</a></li>
+          <li><a href="#projects">Proyek</a></li>
+          <li><a href="#experience">Magang</a></li>
+          <li><a href="#certificates">Sertifikasi</a></li>
+          <li><a href="#contact">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle-btn" class="btn-icon-circle theme-toggle-btn" aria-pressed="false" aria-label="Aktifkan mode gelap">
+          <svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <button type="button" class="btn btn-secondary btn-secondary-bordered nav-desktop-pill nav-print-btn" data-print-cv>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect width="12" height="8" x="6" y="14"></rect>
+          </svg>
+          <span>Cetak CV</span>
+        </button>
+        <button type="button" id="nav-toggle-btn" class="btn-icon-circle nav-hamburger" aria-expanded="false" aria-controls="nav-overlay" aria-label="Buka menu navigasi">
+          <svg class="hamburger-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line class="hamburger-line hamburger-line-top" x1="4" y1="7" x2="20" y2="7"></line>
+            <line class="hamburger-line hamburger-line-mid" x1="4" y1="12" x2="20" y2="12"></line>
+            <line class="hamburger-line hamburger-line-bot" x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="nav-overlay" class="mobile-overlay" data-nav-open="false" inert aria-label="Menu navigasi seluler">
+    <div class="mobile-overlay-backdrop" data-nav-backdrop aria-hidden="true"></div>
+    <div class="mobile-overlay-sheet" role="dialog" aria-modal="true" aria-labelledby="mobile-nav-title">
+      <span class="mobile-sheet-handle" aria-hidden="true"></span>
+      <div class="mobile-sheet-head">
+        <span id="mobile-nav-title" class="mobile-sheet-title">Menu Navigasi</span>
+        <button type="button" class="btn-icon-circle mobile-sheet-close" data-nav-close aria-label="Tutup menu navigasi">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="#about">Profil</a></li>
+        <li><a href="#education">Pendidikan</a></li>
+        <li><a href="#skills">Keahlian</a></li>
+        <li><a href="#organization">Organisasi</a></li>
+        <li><a href="#projects">Proyek</a></li>
+        <li><a href="#experience">Magang</a></li>
+        <li><a href="#certificates">Sertifikasi</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+      <div class="mobile-overlay-actions">
+        <button type="button" class="btn btn-secondary btn-secondary-bordered" data-print-cv>Cetak CV</button>
+        <a href="#contact" class="btn btn-primary">Hubungi saya</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content" tabindex="-1">
+    <section id="profile" class="hero-section" aria-labelledby="profile-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Portofolio Network / D4 Teknik Telekomunikasi</p>
+          <h1 id="profile-heading" class="display-xl">Nadhif Wira Rasendria</h1>
+          <p class="body-lg">Mahasiswa D4 Teknik Telekomunikasi Polines bidang jaringan komputer, fiber optik FTTH, operasional NOC, IoT, dan RF.</p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Lihat proyek</a>
+          </div>
+        </div>
+
+        <div class="hero-canvas-frame">
+          <figure class="hero-portrait-figure">
+            <img src="./assets/images/network/portrait.png" alt="Foto profil Nadhif Wira Rasendria" width="800" height="1000" fetchpriority="high">
+          </figure>
+          <div class="hero-social-row" aria-label="Media sosial Nadhif Wira Rasendria">
+            <a href="https://instagram.com/rasendria.wr" class="hero-social-card" target="_blank" rel="noopener noreferrer" aria-label="Buka Instagram @rasendria.wr">
+              <span class="hero-social-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                </svg>
+              </span>
+              <span class="hero-social-meta">
+                <span class="hero-social-name">Instagram</span>
+                <span class="hero-social-handle">@rasendria.wr</span>
+              </span>
+              <svg class="hero-social-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+            <a href="https://linkedin.com/in/nadhifwirarasendria" class="hero-social-card" target="_blank" rel="noopener noreferrer" aria-label="Buka LinkedIn Nadhif Wira Rasendria">
+              <span class="hero-social-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect width="4" height="12" x="2" y="9"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </span>
+              <span class="hero-social-meta">
+                <span class="hero-social-name">LinkedIn</span>
+                <span class="hero-social-handle">nadhifwirarasendria</span>
+              </span>
+              <svg class="hero-social-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-strip" role="region" aria-label="Ringkasan kompetensi CV">
+      <div class="marquee-viewport">
+        <div class="marquee-track">
+          <ul class="marquee-group">
+            <li class="marquee-item">Politeknik Negeri Semarang</li>
+            <li class="marquee-item">D4 Teknik Telekomunikasi</li>
+            <li class="marquee-item">Cisco CCNA Certified</li>
+            <li class="marquee-item">Fiber Optic &amp; FTTH</li>
+            <li class="marquee-item">Network Operations Center</li>
+            <li class="marquee-item">Wireless RF &amp; Microstrip</li>
+            <li class="marquee-item">Internet of Things</li>
+            <li class="marquee-item">Web &amp; Database</li>
+            <li class="marquee-item">PT Bintang Komunikasi Utama</li>
+            <li class="marquee-item">BAKTI Komdigi</li>
+          </ul>
+          <ul class="marquee-group" aria-hidden="true">
+            <li class="marquee-item">Politeknik Negeri Semarang</li>
+            <li class="marquee-item">D4 Teknik Telekomunikasi</li>
+            <li class="marquee-item">Cisco CCNA Certified</li>
+            <li class="marquee-item">Fiber Optic &amp; FTTH</li>
+            <li class="marquee-item">Network Operations Center</li>
+            <li class="marquee-item">Wireless RF &amp; Microstrip</li>
+            <li class="marquee-item">Internet of Things</li>
+            <li class="marquee-item">Web &amp; Database</li>
+            <li class="marquee-item">PT Bintang Komunikasi Utama</li>
+            <li class="marquee-item">BAKTI Komdigi</li>
+          </ul>
+        </div>
+      </div>
+      <button type="button" id="marquee-toggle-btn" class="btn-icon-circle btn-icon-circle-inverse marquee-btn" aria-pressed="false" aria-label="Jeda teks berjalan">
+        <svg class="marquee-icon marquee-icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+          <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+        </svg>
+        <svg class="marquee-icon marquee-icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <polygon points="7,5 20,12 7,19"></polygon>
+        </svg>
+      </button>
+    </div>
+
+    <section id="about" class="section-white" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy" data-reveal>
+            <p class="eyebrow">Profil</p>
+            <h2 id="about-heading" class="display-lg">Infrastruktur jaringan dari fisik hingga aplikasi.</h2>
+            <div class="about-paragraphs">
+              <p>Sebagai mahasiswa semester 6 D4 Teknik Telekomunikasi Politeknik Negeri Semarang (IPK 3.60 / 4.00), saya mendalami jaringan komputer, transmisi fiber optik FTTH, sistem RF, serta integrasi IoT dan web.</p>
+              <p>Praktikum saya lengkapi dengan perancangan jalur FTTH, simulasi routing/switching bersertifikasi CCNA Cisco Netacad, desain antena microstrip, dan pengalaman magang Network Operations Center di PT Bintang Komunikasi Utama serta BAKTI Komdigi.</p>
+            </div>
+          </div>
+
+          <div class="about-facts-card" data-reveal>
+            <dl class="facts-list">
+              <div class="facts-row">
+                <dt>Nama lengkap</dt>
+                <dd>Nadhif Wira Rasendria</dd>
+              </div>
+              <div class="facts-row">
+                <dt>Domisili</dt>
+                <dd>Semarang, Jawa Tengah</dd>
+              </div>
+              <div class="facts-row">
+                <dt>Program studi</dt>
+                <dd>D4 Teknik Telekomunikasi, Polines</dd>
+              </div>
+              <div class="facts-row">
+                <dt>Semester &amp; IPK</dt>
+                <dd class="num">Semester 6, IPK 3.60 / 4.00</dd>
+              </div>
+              <div class="facts-row">
+                <dt>Bahasa</dt>
+                <dd>Indonesia, English</dd>
+              </div>
+              <div class="facts-row">
+                <dt>Fokus bidang</dt>
+                <dd>Jaringan, Fiber Optik, NOC, IoT, RF</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div id="education" class="education-block" aria-labelledby="education-heading">
+          <div class="section-header" data-reveal>
+            <div class="section-heading-group">
+              <p class="eyebrow">Pendidikan</p>
+              <h2 id="education-heading" class="display-lg">Jejak akademik formal.</h2>
+            </div>
+          </div>
+
+          <div class="education-grid">
+            <article class="pricing-card" data-reveal>
+              <div class="edu-card-top">
+                <h3 class="card-title">Politeknik Negeri Semarang</h3>
+                <span class="badge-pastel badge-mint num">Agu 2023 - Sekarang</span>
+              </div>
+              <p class="body-lg">D4 Teknik Telekomunikasi (<span class="num">IPK 3.60 / 4.00</span>)</p>
+              <p class="body-sm">Semester 6, fokus rekayasa jaringan komputer, komunikasi data, sistem fiber optik, IoT, antena, serta web dan database.</p>
+              <ul class="check-list" aria-label="Mata kuliah inti Polines">
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Jaringan Komputer &amp; Komunikasi Data</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Sistem Jaringan Fiber Optik</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Internet of Things</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Antena &amp; Saluran Transmisi</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Pemrograman Web &amp; Database</span></li>
+              </ul>
+            </article>
+
+            <article class="pricing-card" data-reveal>
+              <div class="edu-card-top">
+                <h3 class="card-title">SMK N 11 Semarang</h3>
+                <span class="badge-pastel badge-cream num">Juli 2020 - Mei 2023</span>
+              </div>
+              <p class="body-lg">Desain Grafika</p>
+              <p class="body-sm">Membangun dasar kuat desain visual, tata letak media cetak maupun digital, serta pra-produksi grafika.</p>
+              <ul class="check-list" aria-label="Bidang kompetensi SMK N 11 Semarang">
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Desain Grafis &amp; Tipografi</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Layout &amp; Tata Letak Media</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Pra-Produksi Grafika</span></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="color-block-wrap" aria-labelledby="skills-heading">
+      <div class="color-block color-block-lime" data-tabs data-reveal>
+        <div class="section-header">
+          <div class="section-heading-group">
+            <p class="eyebrow">Keahlian</p>
+            <h2 id="skills-heading" class="display-lg">Jaringan, IoT, dan sistem.</h2>
+          </div>
+          <div class="pill-tabs pill-tabs-on-lime" role="tablist" data-pill-slider aria-label="Kategori keahlian">
+            <span class="pill-slider" aria-hidden="true"></span>
+            <button type="button" role="tab" id="tab-tech" class="pill-tab" aria-selected="true" aria-controls="panel-tech" tabindex="0">Technical Skills</button>
+            <button type="button" role="tab" id="tab-soft" class="pill-tab" aria-selected="false" aria-controls="panel-soft" tabindex="-1">Soft Skills</button>
+          </div>
+        </div>
+
+        <section role="tabpanel" id="panel-tech" aria-labelledby="tab-tech" tabindex="0" class="skills-grid">
+          <article class="skills-card" data-reveal>
+            <div class="skills-card-head">
+              <p class="caption">01 / Jaringan &amp; Fiber</p>
+              <h3 class="card-title">Perancangan Jaringan, Fiber Optic &amp; NOC</h3>
+              <p class="body-sm">Topologi jaringan, konfigurasi router/switch CCNA, FTTH splicing/testing, dan monitoring NOC.</p>
+            </div>
+            <ul class="check-list">
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Perancangan Topologi Jaringan</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Fiber Optic &amp; FTTH (OLT - ONT)</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Splicing, Konektorisasi &amp; Testing</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Konfigurasi Router &amp; Switch</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Monitoring NMS &amp; NOC Level 1</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Cisco Packet Tracer</span></li>
+              </ul>
+            <div class="skills-card-foot">
+              <span class="caption">Bukti CV</span>
+              <span class="body-sm">CCNA &amp; 2x Magang NOC</span>
+            </div>
+          </article>
+
+          <article class="skills-card" data-reveal>
+            <div class="skills-card-head">
+              <p class="caption">02 / RF &amp; IoT</p>
+              <h3 class="card-title">Wireless RF, Antena &amp; Internet of Things</h3>
+              <p class="body-sm">Komunikasi nirkabel RF, perancangan antena microstrip, dan sistem monitoring/controlling IoT.</p>
+            </div>
+            <ul class="check-list">
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Internet of Things (IoT)</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Integrasi Sensor &amp; Aktuator</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Wireless Communication &amp; RF</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Perancangan Antena Microstrip</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Komunikasi Data &amp; Transmisi</span></li>
+              </ul>
+            <div class="skills-card-foot">
+              <span class="caption">Bukti CV</span>
+              <span class="body-sm">IoT Fogponic Selada &amp; Antena Microstrip</span>
+            </div>
+          </article>
+
+          <article class="skills-card" data-reveal>
+            <div class="skills-card-head">
+              <p class="caption">03 / Web &amp; Data</p>
+              <h3 class="card-title">Pemrograman Web, Database &amp; Sistem Kendali</h3>
+              <p class="body-sm">Antarmuka web terkoneksi database untuk kendali perangkat, pencatatan log, dan pelaporan teknis.</p>
+            </div>
+            <ul class="check-list">
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Pemrograman Web &amp; Database</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Web Controlling Interface</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Logging &amp; Query Terstruktur</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Rekap Data &amp; Laporan Teknis (Excel)</span></li>
+              </ul>
+            <div class="skills-card-foot">
+              <span class="caption">Bukti CV</span>
+              <span class="body-sm">Web Controlling Debit Air</span>
+            </div>
+          </article>
+        </section>
+
+        <section role="tabpanel" id="panel-soft" aria-labelledby="tab-soft" hidden class="skills-grid">
+          <article class="skills-card">
+            <div class="skills-card-head">
+              <p class="caption">01 / Analisis</p>
+              <h3 class="card-title">Analytical Thinking &amp; Troubleshooting</h3>
+              <p class="body-sm">Identifikasi akar gangguan link, evaluasi parameter optik/RF, dan validasi perangkat IoT.</p>
+            </div>
+            <ul class="check-list">
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Problem Solving Teknis</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Troubleshooting Jaringan</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Analisis Log &amp; Alarm NMS</span></li>
+              </ul>
+            <div class="skills-card-foot">
+              <span class="caption">Rekam Jejak</span>
+              <span class="body-sm">Penanganan Insiden Level 1 NOC</span>
+            </div>
+          </article>
+
+          <article class="skills-card">
+            <div class="skills-card-head">
+              <p class="caption">02 / Kolaborasi</p>
+              <h3 class="card-title">Teamwork &amp; Komunikasi Teknis</h3>
+              <p class="body-sm">Koordinasi eskalasi insiden bersama tim lapangan NOC, praktikum lab, dan pelaporan terstruktur.</p>
+            </div>
+            <ul class="check-list">
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Teamwork Lintas Tim Teknis</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Eskalasi &amp; Koordinasi Insiden</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Bahasa Indonesia &amp; English</span></li>
+              </ul>
+            <div class="skills-card-foot">
+              <span class="caption">Rekam Jejak</span>
+              <span class="body-sm">Koordinasi Ruang Kendali NOC</span>
+            </div>
+          </article>
+
+          <article class="skills-card">
+            <div class="skills-card-head">
+              <p class="caption">03 / Ketelitian</p>
+              <h3 class="card-title">Responsibility &amp; Standar SLA</h3>
+              <p class="body-sm">Disiplin dokumentasi konfigurasi, pemantauan performa layanan, dan kepatuhan prosedur teknis.</p>
+            </div>
+            <ul class="check-list">
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Ketelitian Konfigurasi &amp; Data</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Monitoring Performa SLA</span></li>
+                <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Dokumentasi Histori Insiden</span></li>
+              </ul>
+            <div class="skills-card-foot">
+              <span class="caption">Rekam Jejak</span>
+              <span class="body-sm">PT BKU &amp; BAKTI Komdigi</span>
+            </div>
+          </article>
+        </section>
+      </div>
+    </section>
+
+    <section id="organization" class="section-white" aria-labelledby="organization-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-heading-group">
+            <p class="eyebrow">Pengalaman &amp; Organisasi</p>
+            <h2 id="organization-heading" class="display-lg">Organisasi pers, media, dan produksi acara.</h2>
+          </div>
+        </div>
+
+        <div id="organization-list" class="experience-grid">
+          <article class="template-card" data-reveal>
+            <div class="exp-card-top">
+              <span class="badge-pastel badge-mint num">Mei 2025 - Mei 2026</span>
+              <span class="caption">LPM Dimensi</span>
+            </div>
+            <h3 class="card-title">Redaktur Artistik</h3>
+            <ul class="exp-points">
+              <li>Memimpin serta mengoordinasi tim divisi artistik dalam melaksanakan kegiatan layouting media cetak dan digital.</li>
+              <li>Merancang dan membuat template feeds Instagram LPM Dimensi agar publikasi tetap konsisten dan terstruktur.</li>
+            </ul>
+          </article>
+
+          <article class="template-card" data-reveal>
+            <div class="exp-card-top">
+              <span class="badge-pastel badge-cream num">Mei 2024 - Mei 2025</span>
+              <span class="caption">LPM Dimensi</span>
+            </div>
+            <h3 class="card-title">Staff Layout</h3>
+            <ul class="exp-points">
+              <li>Melakukan layouting untuk majalah tahunan LPM Dimensi bersama tim editorial.</li>
+              <li>Membuat konten sekaligus mengerjakan layouting feeds Instagram LPM Dimensi.</li>
+            </ul>
+          </article>
+
+          <article class="template-card" data-reveal>
+            <div class="exp-card-top">
+              <span class="badge-pastel badge-lilac num">Juli 2024 - Sep 2025</span>
+              <span class="caption">Polines TV</span>
+            </div>
+            <h3 class="card-title">Staff Kreatif</h3>
+            <ul class="exp-points">
+              <li>Berkontribusi dalam pengolahan ide kreatif konten siaran dan program publikasi organisasi.</li>
+              <li>Membuat materi konten visual untuk keperluan media sosial resmi Polines TV.</li>
+            </ul>
+          </article>
+
+          <article class="template-card" data-reveal>
+            <div class="exp-card-top">
+              <span class="badge-pastel badge-pink num">2024 - 2025</span>
+              <span class="caption">Wisuda Pusat Polines (Ke-53 &amp; Ke-54)</span>
+            </div>
+            <h3 class="card-title">Program Director</h3>
+            <ul class="exp-points">
+              <li>Bertindak sebagai Program Director pada siaran acara wisuda pusat Polines ke-53 dan ke-54.</li>
+              <li>Mengoordinasikan alur pengambilan gambar kamera, transisi visual, dan ritme jalannya acara langsung.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="color-block-wrap" aria-labelledby="projects-heading">
+      <div class="color-block color-block-navy" data-reveal>
+        <div class="section-header">
+          <div class="section-heading-group">
+            <p class="eyebrow">Proyek</p>
+            <h2 id="projects-heading" class="display-lg">Proyek jaringan, fiber, IoT, dan web.</h2>
+          </div>
+          <div class="pill-tabs pill-tabs-on-navy" role="group" data-pill-slider aria-label="Filter proyek CV">
+            <span class="pill-slider" aria-hidden="true"></span>
+            <button type="button" class="pill-tab pill-tab-navy" data-project-filter="Semua" aria-pressed="true">Semua</button>
+            <button type="button" class="pill-tab pill-tab-navy" data-project-filter="Jaringan" aria-pressed="false">Jaringan</button>
+            <button type="button" class="pill-tab pill-tab-navy" data-project-filter="IoT &amp; RF" aria-pressed="false">IoT &amp; RF</button>
+            <button type="button" class="pill-tab pill-tab-navy" data-project-filter="Web &amp; Database" aria-pressed="false">Web &amp; Database</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="projects-grid">
+          <article class="project-tile" data-project-category="Jaringan" data-reveal>
+            <figure class="project-thumb">
+              <img src="./assets/images/network/project-1.png" alt="Diagram perancangan topologi jaringan komputer terstruktur" width="1280" height="800" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-tile-body">
+              <p class="caption num">Jaringan / 2024</p>
+              <h3 class="card-title">Perancangan Topologi Jaringan Komputer</h3>
+              <p class="body-sm">Desain topologi, pembagian subnet IP, dan routing antar segmen.</p>
+            </div>
+            <div class="project-tile-footer">
+              <button type="button" class="project-open-btn" data-open-project="proj-jarkom">Lihat rincian</button>
+              <span class="btn-icon-circle btn-icon-circle-inverse" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              </span>
+            </div>
+          </article>
+
+          <article class="project-tile" data-project-category="Jaringan" data-reveal>
+            <figure class="project-thumb">
+              <img src="./assets/images/network/project-2.png" alt="Diagram jalur distribusi sistem jaringan fiber optik OLT hingga ONT" width="1280" height="800" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-tile-body">
+              <p class="caption num">Fiber Optik / 2025</p>
+              <h3 class="card-title">Perancangan Jalur Sistem Jaringan Fiber Optik</h3>
+              <p class="body-sm">Perancangan rute optik OLT hingga ONT lengkap dengan link budget FTTH.</p>
+            </div>
+            <div class="project-tile-footer">
+              <button type="button" class="project-open-btn" data-open-project="proj-fiber">Lihat rincian</button>
+              <span class="btn-icon-circle btn-icon-circle-inverse" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              </span>
+            </div>
+          </article>
+
+          <article class="project-tile" data-project-category="IoT &amp; RF" data-reveal>
+            <figure class="project-thumb">
+              <img src="./assets/images/network/project-3.png" alt="Tampilan dashboard monitoring dan controlling sistem IoT fogponic tanaman selada" width="1280" height="800" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-tile-body">
+              <p class="caption num">IoT &amp; Sensor / 2025</p>
+              <h3 class="card-title">Sistem IoT Fogponic Tanaman Selada</h3>
+              <p class="body-sm">Monitoring suhu kelembapan akar dan kendali siklus fogger otomatis.</p>
+            </div>
+            <div class="project-tile-footer">
+              <button type="button" class="project-open-btn" data-open-project="proj-fogponic">Lihat rincian</button>
+              <span class="btn-icon-circle btn-icon-circle-inverse" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              </span>
+            </div>
+          </article>
+
+          <article class="project-tile" data-project-category="IoT &amp; RF" data-reveal>
+            <figure class="project-thumb">
+              <img src="./assets/images/network/project-4.png" alt="Visualisasi geometri patch dan kurva S11 perancangan antena microstrip" width="1280" height="800" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-tile-body">
+              <p class="caption num">RF &amp; Antena / 2025</p>
+              <h3 class="card-title">Perancangan Antena Microstrip</h3>
+              <p class="body-sm">Kalkulasi dimensi patch rectangular 50 Ohm dan evaluasi return loss S11.</p>
+            </div>
+            <div class="project-tile-footer">
+              <button type="button" class="project-open-btn" data-open-project="proj-antena">Lihat rincian</button>
+              <span class="btn-icon-circle btn-icon-circle-inverse" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              </span>
+            </div>
+          </article>
+
+          <article class="project-tile" data-project-category="Web &amp; Database" data-reveal>
+            <figure class="project-thumb">
+              <img src="./assets/images/network/project-5.png" alt="Tampilan aplikasi web controlling penggunaan debit air dan log database" width="1280" height="800" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-tile-body">
+              <p class="caption num">Web &amp; Database / 2025</p>
+              <h3 class="card-title">Web Controlling Penggunaan Debit Air</h3>
+              <p class="body-sm">Antarmuka web kendali katup aliran dan pencatatan log konsumsi ke database.</p>
+            </div>
+            <div class="project-tile-footer">
+              <button type="button" class="project-open-btn" data-open-project="proj-debit-air">Lihat rincian</button>
+              <span class="btn-icon-circle btn-icon-circle-inverse" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section-white" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-heading-group">
+            <p class="eyebrow">Pengalaman Magang</p>
+            <h2 id="experience-heading" class="display-lg">Operasional jaringan di ruang NOC.</h2>
+          </div>
+        </div>
+
+        <div id="experience-list" class="experience-grid">
+          <article class="template-card" data-reveal>
+            <div class="exp-card-top">
+              <span class="badge-pastel badge-mint num">6 Bulan - Magang Industri</span>
+              <span class="caption">PT Bintang Komunikasi Utama</span>
+            </div>
+            <h3 class="card-title">Network Operations Center (NOC)</h3>
+            <ul class="exp-points">
+              <li>Memantau performa trafik, ketersediaan link, dan status perangkat jaringan pelanggan secara real-time melalui dashboard NMS.</li>
+              <li>Menangani tiket gangguan awal (Level 1 troubleshooting), eskalasi insiden ke tim lapangan, dan memantau hingga layanan pulih.</li>
+              <li>Menyusun laporan harian log insiden, analisis downtime berkala, dan dokumentasi histori penanganan gangguan.</li>
+            </ul>
+          </article>
+
+          <article class="template-card" data-reveal>
+            <div class="exp-card-top">
+              <span class="badge-pastel badge-lilac num">4 Bulan - Magang Instansi</span>
+              <span class="caption">BAKTI Komdigi</span>
+            </div>
+            <h3 class="card-title">Network Operations Center (NOC)</h3>
+            <ul class="exp-points">
+              <li>Membantu pemantauan operasional jaringan telekomunikasi dan status konektivitas site di ruang kendali NOC.</li>
+              <li>Mencatat alarm perangkat, memverifikasi konektivitas link transmisi, dan berkoordinasi menindaklanjuti gangguan bersama tim teknis.</li>
+              <li>Mendukung rekap data performa layanan (SLA) serta laporan monitoring operasional mingguan.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="certificates" class="color-block-wrap" aria-labelledby="certificates-heading">
+      <div class="color-block color-block-cream" data-reveal>
+        <div class="section-header">
+          <div class="section-heading-group">
+            <p class="eyebrow">Sertifikat &amp; Pelatihan</p>
+            <h2 id="certificates-heading" class="display-lg">Sertifikasi resmi Cisco Netacad.</h2>
+          </div>
+        </div>
+
+        <div class="certs-list">
+          <details name="cv-certs" data-cert-id="cert-ccna-ensa" data-reveal open>
+            <summary>
+              <span class="cert-summary-left">
+                <span class="cert-chevron" aria-hidden="true"></span>
+                <span class="cert-title-text">Sertifikasi CCNA: Enterprise Networking, Security, and Automation</span>
+              </span>
+              <span class="badge-pastel badge-lilac num">Cisco Netacad / Feb 2026</span>
+            </summary>
+            <div class="cert-body">
+              <div class="cert-body-layout">
+                <div class="cert-body-content">
+                  <p class="body-sm">Arsitektur jaringan enterprise, routing dinamis OSPF, keamanan jaringan dan ACL, NAT, konsep WAN, VPN, QoS, virtualisasi, serta dasar otomasi jaringan.</p>
+                  <ul class="check-list">
+                    <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>OSPF Routing, Network Security &amp; ACL, NAT &amp; WAN, Network Automation</span></li>
+                  </ul>
+                  <div class="cert-actions">
+                    <button type="button" class="btn btn-primary" data-open-cert="cert-ccna-ensa">Lihat sertifikat</button>
+                    <a href="./assets/certificates/ccna-ensa-2026.pdf" class="btn btn-secondary btn-secondary-bordered" target="_blank" rel="noopener noreferrer">Buka PDF</a>
+                  </div>
+                </div>
+                <button type="button" class="cert-thumb-btn" data-open-cert="cert-ccna-ensa" aria-label="Perbesar sertifikat CCNA Enterprise Networking, Security, and Automation">
+                  <img src="./assets/certificates/ccna-ensa-2026.png" alt="Sertifikat Cisco Networking Academy CCNA Enterprise Networking, Security, and Automation atas nama Nadhif Wira Rasendria" width="1938" height="1313">
+                </button>
+              </div>
+            </div>
+          </details>
+
+          <details name="cv-certs" data-cert-id="cert-ccna-srwe" data-reveal>
+            <summary>
+              <span class="cert-summary-left">
+                <span class="cert-chevron" aria-hidden="true"></span>
+                <span class="cert-title-text">Sertifikasi CCNA: Switching, Routing, and Wireless Essentials</span>
+              </span>
+              <span class="badge-pastel badge-lime num">Cisco Netacad / Jun 2025</span>
+            </summary>
+            <div class="cert-body">
+              <div class="cert-body-layout">
+                <div class="cert-body-content">
+                  <p class="body-sm">Konfigurasi switching lanjutan, VLAN, STP, EtherChannel, routing antar-VLAN, keamanan jaringan lokal, dan WLAN.</p>
+                  <ul class="check-list">
+                    <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Switching &amp; VLAN, Routing Essentials, Wireless LAN, Cisco IOS</span></li>
+                  </ul>
+                  <div class="cert-actions">
+                    <button type="button" class="btn btn-primary" data-open-cert="cert-ccna-srwe">Lihat sertifikat</button>
+                    <a href="./assets/certificates/ccna-srwe-2025.pdf" class="btn btn-secondary btn-secondary-bordered" target="_blank" rel="noopener noreferrer">Buka PDF</a>
+                  </div>
+                </div>
+                <button type="button" class="cert-thumb-btn" data-open-cert="cert-ccna-srwe" aria-label="Perbesar sertifikat CCNA Switching, Routing, and Wireless Essentials">
+                  <img src="./assets/certificates/ccna-srwe-2025.png" alt="Sertifikat Cisco Networking Academy CCNA Switching, Routing, and Wireless Essentials atas nama Nadhif Wira Rasendria" width="1938" height="1313">
+                </button>
+              </div>
+            </div>
+          </details>
+
+          <details name="cv-certs" data-cert-id="cert-ccna-itn" data-reveal>
+            <summary>
+              <span class="cert-summary-left">
+                <span class="cert-chevron" aria-hidden="true"></span>
+                <span class="cert-title-text">Sertifikasi CCNA: Introduction to Networks</span>
+              </span>
+              <span class="badge-pastel badge-cream num">Cisco Netacad / Des 2024</span>
+            </summary>
+            <div class="cert-body">
+              <div class="cert-body-layout">
+                <div class="cert-body-content">
+                  <p class="body-sm">Arsitektur jaringan komputer, model OSI dan TCP/IP, pengalamatan IPv4 IPv6, subnetting, dan konfigurasi Cisco CLI.</p>
+                  <ul class="check-list">
+                    <li class="check-row"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>TCP/IP &amp; OSI Model, IPv4 &amp; IPv6 Subnetting, Ethernet Switching, Cisco CLI</span></li>
+                  </ul>
+                  <div class="cert-actions">
+                    <button type="button" class="btn btn-primary" data-open-cert="cert-ccna-itn">Lihat sertifikat</button>
+                    <a href="./assets/certificates/ccna-itn-2024.pdf" class="btn btn-secondary btn-secondary-bordered" target="_blank" rel="noopener noreferrer">Buka PDF</a>
+                  </div>
+                </div>
+                <button type="button" class="cert-thumb-btn" data-open-cert="cert-ccna-itn" aria-label="Perbesar sertifikat CCNA Introduction to Networks">
+                  <img src="./assets/certificates/ccna-itn-2024.png" alt="Sertifikat Cisco Networking Academy CCNA Introduction to Networks atas nama Nadhif Wira Rasendria" width="1938" height="1313">
+                </button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+
+    <div class="promo-wrap">
+      <div class="promo-banner-lilac" data-reveal>
+        <p class="body-sm"><strong>Unduh versi cetak CV Nadhif.</strong> Siap dicetak sebagai dokumen A4 atau disimpan menjadi PDF langsung dari browser.</p>
+        <button type="button" class="btn btn-magenta-promo" data-print-cv>Unduh / Cetak CV PDF</button>
+      </div>
+    </div>
+
+    <section id="contact" class="color-block-wrap" aria-labelledby="contact-heading">
+      <div class="color-block color-block-lime" data-reveal>
+        <div class="contact-grid">
+          <div class="contact-copy" data-reveal>
+            <p class="eyebrow">Kontak</p>
+            <h2 id="contact-heading" class="display-lg">Mari terhubung.</h2>
+            <p class="body-lg">Terbuka untuk rekrutmen, magang NOC, dan kolaborasi proyek jaringan, fiber optik, IoT, maupun web.</p>
+            <p class="caption">Semarang, Jawa Tengah</p>
+            <button type="button" class="btn btn-primary" data-open-contact-form>Kirim email langsung</button>
+          </div>
+
+          <div class="contact-panel" data-reveal>
+            <div class="contact-row">
+              <div class="contact-row-meta">
+                <span class="caption">Email</span>
+                <span class="body-lg">wira26134@gmail.com</span>
+              </div>
+              <div class="contact-email-actions">
+                <button type="button" class="btn btn-secondary btn-secondary-bordered" data-copy-email>Salin email</button>
+                <span class="copy-status" data-copy-status role="status" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-row-meta">
+                <span class="caption">GitHub</span>
+                <span class="body-sm">github.com/rasendria36</span>
+              </div>
+              <a href="https://github.com/rasendria36" class="btn-icon-circle social-link-btn" target="_blank" rel="noopener noreferrer" aria-label="Buka GitHub Nadhif Wira Rasendria">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-row-meta">
+                <span class="caption">LinkedIn</span>
+                <span class="body-sm">linkedin.com/in/nadhifwirarasendria</span>
+              </div>
+              <a href="https://linkedin.com/in/nadhifwirarasendria" class="btn-icon-circle social-link-btn" target="_blank" rel="noopener noreferrer" aria-label="Buka LinkedIn Nadhif Wira Rasendria">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-row-meta">
+                <span class="caption">Instagram</span>
+                <span class="body-sm">@rasendria.wr</span>
+              </div>
+              <a href="https://instagram.com/rasendria.wr" class="btn-icon-circle social-link-btn" target="_blank" rel="noopener noreferrer" aria-label="Buka Instagram Nadhif Wira Rasendria">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="figma-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand" data-reveal>
+        <span class="footer-wordmark">Nadhif Wira Rasendria</span>
+        <p class="body-sm">D4 Teknik Telekomunikasi, Politeknik Negeri Semarang</p>
+        <p class="caption">Semarang, Jawa Tengah</p>
+      </div>
+
+      <div class="footer-col" data-reveal>
+        <h2 class="caption">Navigasi</h2>
+        <ul class="footer-col-list">
+          <li><a href="#about">Profil</a></li>
+          <li><a href="#education">Pendidikan</a></li>
+          <li><a href="#skills">Keahlian</a></li>
+          <li><a href="#organization">Organisasi</a></li>
+          <li><a href="./index.html?side=creative">Portofolio Creative</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col" data-reveal>
+        <h2 class="caption">Proyek &amp; Magang</h2>
+        <ul class="footer-col-list">
+          <li><a href="#projects">Proyek Network</a></li>
+          <li><a href="#experience">Magang NOC</a></li>
+          <li><a href="#certificates">Sertifikasi CCNA</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col" data-reveal>
+        <h2 class="caption">Tautan Langsung</h2>
+        <ul class="footer-col-list">
+          <li><a href="mailto:wira26134@gmail.com">wira26134@gmail.com</a></li>
+          <li><a href="https://github.com/rasendria36" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/nadhifwirarasendria" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://instagram.com/rasendria.wr" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="detail-modal" class="cv-dialog" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <p id="modal-meta" class="caption"></p>
+          <h2 id="modal-title" class="headline"></h2>
+        </div>
+        <button type="button" id="modal-close-btn" class="btn-icon-circle" aria-label="Tutup rincian">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <figure id="modal-visual" class="modal-visual" hidden>
+        <img id="modal-img" src="./assets/images/project-1.png" alt="" width="1280" height="800">
+      </figure>
+      <div id="modal-body"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </dialog>
+
+  <dialog id="contact-modal" class="cv-dialog" closedby="any" aria-labelledby="contact-modal-title">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <p class="caption">Hire / Kerja Sama</p>
+          <h2 id="contact-modal-title" class="headline">Kirim pesan ke Nadhif</h2>
+        </div>
+        <button type="button" class="btn-icon-circle" data-close-contact aria-label="Tutup formulir">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="contact-form-row">
+          <label class="contact-field">
+            <span class="caption">Nama</span>
+            <input name="name" type="text" autocomplete="name" required maxlength="80">
+          </label>
+          <label class="contact-field">
+            <span class="caption">Email</span>
+            <input name="email" type="email" autocomplete="email" required maxlength="120">
+          </label>
+        </div>
+        <div class="contact-form-row">
+          <label class="contact-field">
+            <span class="caption">Instansi / Perusahaan (opsional)</span>
+            <input name="instansi" type="text" autocomplete="organization" maxlength="120">
+          </label>
+          <label class="contact-field">
+            <span class="caption">Keperluan</span>
+            <select name="keperluan" required>
+              <option>Rekrutmen / Hire</option>
+              <option>Tawaran Magang</option>
+              <option>Kolaborasi Proyek</option>
+              <option>Proyek Freelance</option>
+            </select>
+          </label>
+        </div>
+        <label class="contact-field">
+          <span class="caption">Pesan</span>
+          <textarea name="message" required maxlength="2000"></textarea>
+        </label>
+        <p id="contact-form-status" class="body-sm contact-form-status" role="status" aria-live="polite"></p>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Kirim pesan</button>
+          <button type="button" class="btn btn-secondary btn-secondary-bordered" data-close-contact>Batal</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module" src="./js/network-main.js"></script>
+</body>
+</html>

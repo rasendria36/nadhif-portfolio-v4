@@ -1,0 +1,449 @@
+/*
+ * Design System Tokens (3-Layer Architecture: Primitive -> Semantic -> Component)
+ * Dual-Side OKLCH Palette: Creative (Electric Cobalt) & Network (Editorial Amber-Terracotta)
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Layer 1: Primitive Tokens */
+  --accent-hue: 258;
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --weight-regular: 400;
+  --weight-body: 500;
+  --weight-title: 600;
+  --weight-figure: 700;
+  --weight-display: 800;
+
+  --text-hero: clamp(3.05rem, 12.2vw, 10.6rem);
+  --text-footer-hero: clamp(3rem, 7.2vw, 5.9rem);
+  --text-display: clamp(2rem, 4.5vw, 3.25rem);
+  --text-section: clamp(1.5rem, 2.8vw, 2.125rem);
+  --text-card: 1.25rem;
+  --text-body: 1.0625rem;
+  --text-ui: 0.9375rem;
+  --text-meta: 0.8125rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+  --radius-folder-shell: 28px;
+  --radius-folder-doc: 12px;
+
+  --dur-instant: 0ms;
+  --dur-press: 100ms;
+  --dur-close: 180ms;
+  --dur-hover: 220ms;
+  --dur-open: 260ms;
+  --dur-panel: 320ms;
+  --dur-theme: 320ms;
+  --dur-drawer: 340ms;
+  --dur-reveal: 640ms;
+  --dur-hero: 760ms;
+  --dur-flip: 880ms;
+  --dur-ambient: 16s;
+  --dur-hero-blur-flow: 16s;
+  --dur-portrait-flow: 18s;
+  --dur-folder-hover: 420ms;
+  --dur-folder-eject: 420ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1.25, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-flip: cubic-bezier(0.25, 0.85, 0.3, 1);
+
+  /* Layer 2: Semantic Surface & Neutral Tokens (Dark Theme Default) */
+  --color-bg: oklch(0.145 0.016 258);
+  --color-surface: oklch(0.185 0.020 258);
+  --color-surface-2: oklch(0.235 0.024 258);
+  --color-surface-3: oklch(0.285 0.026 258);
+  --color-flip-backdrop: oklch(0.095 0.014 258);
+
+  --color-fg: oklch(0.960 0.006 258);
+  --color-muted: oklch(0.755 0.012 258);
+  --color-subtle: oklch(0.675 0.012 258);
+
+  --color-border: oklch(0.295 0.022 258);
+  --color-border-strong: oklch(0.390 0.032 258);
+
+  --color-glass-bg: color-mix(in oklch, var(--color-bg) 82%, transparent);
+  --color-glass-border: color-mix(in oklch, var(--color-fg) 10%, transparent);
+  --color-backdrop: color-mix(in oklch, oklch(0.08 0.015 258) 78%, transparent);
+
+  --color-section-alt-bg: color-mix(in oklch, var(--color-surface) 28%, transparent);
+  --color-card-glass: color-mix(in oklch, var(--color-surface) 80%, transparent);
+  --color-card-glass-deep: color-mix(in oklch, var(--color-bg) 78%, transparent);
+  --color-hero-summary: oklch(0.845 0.012 258);
+  --color-hero-scrim: radial-gradient(ellipse 68% 56% at 50% 56%, oklch(0.115 0.016 258 / 0.74) 0%, oklch(0.115 0.016 258 / 0.36) 55%, transparent 100%);
+  --shadow-text-lift: 0 4px 24px oklch(0.08 0.02 258 / 0.72);
+
+  /* Side Accent Defaults (Creative Side - Electric Cobalt) */
+  --color-accent: oklch(0.630 0.205 var(--accent-hue));
+  --color-accent-strong: oklch(0.510 0.220 var(--accent-hue));
+  --color-accent-hover: oklch(0.560 0.215 var(--accent-hue));
+  --color-accent-fg: oklch(0.985 0.004 258);
+  --color-accent-soft: color-mix(in oklch, var(--color-accent) 16%, transparent);
+  --color-accent-border: color-mix(in oklch, var(--color-accent) 42%, transparent);
+  --color-hero-role: oklch(0.840 0.115 var(--accent-hue));
+  --color-accent-bright: oklch(0.755 0.165 250);
+
+  --color-ribbon-1: color-mix(in oklch, var(--color-accent-strong) 44%, transparent);
+  --color-ribbon-2: color-mix(in oklch, var(--color-accent) 16%, transparent);
+
+  --color-grad-cyan: oklch(0.720 0.175 242);
+  --color-grad-cobalt: oklch(0.560 0.235 var(--accent-hue));
+  --color-grad-royal: oklch(0.450 0.215 264);
+  --color-grad-deep: oklch(0.240 0.095 266);
+  --color-grad-orb: color-mix(in oklch, var(--color-grad-cobalt) 46%, transparent);
+  --color-grad-halo: color-mix(in oklch, var(--color-grad-cobalt) 34%, transparent);
+  --color-grad-rim: color-mix(in oklch, var(--color-grad-cyan) 68%, transparent);
+
+  --color-success: oklch(0.720 0.145 152);
+  --color-success-soft: color-mix(in oklch, var(--color-success) 14%, transparent);
+  --color-error: oklch(0.690 0.175 24);
+  --color-error-soft: color-mix(in oklch, var(--color-error) 14%, transparent);
+
+  --shadow-float: 0 18px 42px oklch(0.05 0.02 258 / 0.45);
+  --shadow-panel: 0 24px 64px oklch(0.04 0.02 258 / 0.65);
+  --shadow-header: 0 10px 30px oklch(0.04 0.02 258 / 0.32);
+  --shadow-card-hover: 0 16px 36px oklch(0.05 0.02 258 / 0.38);
+  --color-dock-bg: color-mix(in oklch, var(--color-surface) 88%, transparent);
+  --shadow-dock: 0 14px 38px oklch(0.03 0.02 258 / 0.62), 0 2px 10px oklch(0.03 0.02 258 / 0.35);
+
+  /* Creative Frosted Folder Tokens */
+  --color-folder-shell-bg: color-mix(in oklch, var(--color-accent) 14%, oklch(0.16 0.03 258 / 0.56));
+  --color-folder-shell-border: oklch(0.84 0.06 252 / 0.28);
+  --color-folder-shell-border-hover: oklch(0.76 0.16 254 / 0.62);
+  --color-folder-back: oklch(0.24 0.06 258 / 0.88);
+  --color-folder-back-border: oklch(0.78 0.08 255 / 0.22);
+  --color-folder-doc-bg: oklch(0.95 0.008 255);
+  --color-folder-doc-border: oklch(0.98 0.004 255 / 0.72);
+  --color-folder-pocket-top: oklch(0.92 0.012 252 / 0.72);
+  --color-folder-pocket-mid: oklch(0.90 0.010 250 / 0.91);
+  --color-folder-pocket-bottom: oklch(0.86 0.014 250 / 0.97);
+  --color-folder-pocket-rim: oklch(0.99 0.005 255 / 0.62);
+  --color-folder-ink: oklch(0.27 0.12 258);
+  --color-folder-ink-strong: oklch(0.21 0.09 258);
+  --color-folder-ink-muted: oklch(0.38 0.13 258);
+  --color-folder-dot: oklch(0.51 0.22 258);
+  --color-folder-arrow-bg: oklch(0.98 0.006 255 / 0.36);
+  --color-folder-arrow-border: oklch(0.45 0.16 258 / 0.34);
+  --shadow-folder-doc: 0 10px 24px oklch(0.06 0.03 258 / 0.36);
+  --shadow-folder-pocket: 0 18px 36px oklch(0.04 0.03 258 / 0.42);
+
+  /* Creative Mosaic 3D Stage & Fullscreen Lightbox Tokens */
+  --color-stage-bg: oklch(0.085 0.014 258);
+  --color-stage-grid: oklch(0.85 0.04 255 / 0.065);
+  --color-stage-halo: radial-gradient(ellipse 72% 46% at 50% 0%, oklch(0.42 0.19 258 / 0.42) 0%, transparent 72%);
+  --color-stage-title-start: oklch(0.97 0.006 258);
+  --color-stage-title-end: oklch(0.56 0.02 258);
+  --color-stage-pill-bg: oklch(0.36 0.19 258 / 0.88);
+  --color-stage-pill-border: oklch(0.68 0.18 254 / 0.48);
+  --color-mosaic-tile-bg: oklch(0.16 0.024 258);
+  --color-mosaic-tile-border: oklch(0.92 0.04 254 / 0.34);
+  --color-mosaic-tile-border-hover: oklch(0.86 0.14 250 / 0.88);
+  --color-mosaic-slot-a: linear-gradient(145deg, oklch(0.24 0.08 258 / 0.9), oklch(0.14 0.04 264 / 0.94));
+  --color-mosaic-slot-b: linear-gradient(145deg, oklch(0.26 0.09 242 / 0.88), oklch(0.15 0.04 256 / 0.94));
+  --color-mosaic-slot-c: linear-gradient(145deg, oklch(0.23 0.07 272 / 0.88), oklch(0.14 0.03 262 / 0.94));
+  --color-mosaic-slot-d: linear-gradient(145deg, oklch(0.22 0.05 248 / 0.86), oklch(0.13 0.03 258 / 0.92));
+  --color-mosaic-slot-ink: oklch(0.82 0.06 252 / 0.56);
+  --shadow-mosaic-tile: 0 12px 32px oklch(0.03 0.02 258 / 0.72), 0 0 22px oklch(0.64 0.18 255 / 0.16);
+  --shadow-mosaic-hero: 0 18px 46px oklch(0.02 0.02 258 / 0.84), 0 0 38px oklch(0.74 0.18 252 / 0.34);
+  --shadow-mosaic-hover: 0 22px 52px oklch(0.02 0.02 258 / 0.88), 0 0 42px oklch(0.76 0.20 250 / 0.46);
+  --color-lightbox-scrim: oklch(0.05 0.012 258 / 0.94);
+  --color-lightbox-bar-bg: oklch(0.15 0.02 258 / 0.76);
+  --color-lightbox-bar-border: oklch(0.90 0.03 255 / 0.18);
+  --color-lightbox-fg: oklch(0.97 0.005 258);
+  --color-design-rule: oklch(0.92 0.01 258 / 0.36);
+  --color-design-poster-scrim: linear-gradient(180deg, transparent 48%, oklch(0.08 0.018 258 / 0.86) 100%);
+  --color-book-spine-shadow: linear-gradient(90deg, oklch(0.06 0.015 258 / 0.56) 0%, oklch(0.99 0 0 / 0.14) 10%, oklch(0.08 0.015 258 / 0.22) 22%, transparent 40%);
+  --color-book-pages-edge: linear-gradient(90deg, oklch(0.86 0.012 90) 0%, oklch(0.95 0.008 90) 45%, oklch(0.80 0.015 90) 100%);
+  --color-book-pages-line: oklch(0.55 0.015 258 / 0.35);
+  --color-book-shelf-glow: radial-gradient(ellipse at 50% 50%, oklch(0.62 0.19 258 / 0.24) 0%, transparent 72%);
+  --shadow-book-rest: 0 24px 48px -14px oklch(0.03 0.01 258 / 0.72), 0 8px 18px -6px oklch(0.03 0.01 258 / 0.45);
+  --shadow-book-hover: 0 34px 66px -14px oklch(0.02 0.01 258 / 0.85), 0 12px 26px -6px oklch(0.58 0.20 258 / 0.24);
+  --shadow-book-open: 0 36px 84px -18px oklch(0.02 0.01 258 / 0.88), 0 10px 28px -8px oklch(0.02 0.01 258 / 0.52);
+  --color-reader-scrim: oklch(0.08 0.018 258 / 0.90);
+  --color-reader-bar-bg: oklch(0.18 0.025 258 / 0.80);
+  --color-reader-bar-border: oklch(0.92 0.02 258 / 0.18);
+  --color-reader-fg: oklch(0.97 0.005 258);
+  --color-reader-muted: oklch(0.76 0.015 258);
+  --color-reader-gutter-right: linear-gradient(90deg, transparent 0%, oklch(0.06 0.015 258 / 0.16) 86%, oklch(0.04 0.015 258 / 0.36) 100%);
+  --color-reader-gutter-left: linear-gradient(270deg, transparent 0%, oklch(0.06 0.015 258 / 0.14) 88%, oklch(0.04 0.015 258 / 0.28) 100%);
+  --color-leaf-sheen: linear-gradient(90deg, oklch(0.99 0 0 / 0.22) 0%, transparent 36%, oklch(0.05 0.015 258 / 0.42) 100%);
+  --color-phone-bezel: linear-gradient(155deg, oklch(0.24 0.02 258), oklch(0.11 0.015 258));
+  --color-phone-bezel-edge: oklch(0.75 0.04 258 / 0.26);
+  --color-phone-notch: oklch(0.06 0.01 258);
+  --color-phone-screen-bg: oklch(0.13 0.018 258);
+  --color-phone-screen-surface: oklch(0.19 0.024 258);
+  --color-phone-screen-fg: oklch(0.96 0.006 258);
+  --color-phone-screen-muted: oklch(0.70 0.018 258);
+  --color-phone-screen-border: oklch(0.88 0.02 258 / 0.14);
+  --color-phone-avatar-bg: linear-gradient(135deg, oklch(0.56 0.21 258), oklch(0.42 0.16 276));
+  --shadow-phone: 0 28px 64px -18px oklch(0.02 0.01 258 / 0.85), 0 0 34px oklch(0.58 0.20 258 / 0.16);
+
+  /* Layer 3: Component Tokens */
+  --nav-height: 64px;
+  --container-max: 1180px;
+  --card-pad: var(--space-6);
+  --card-radius: var(--radius-lg);
+  --card-inner-radius: var(--radius-sm);
+  --btn-height: 44px;
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
+
+  /* Theme-invariant print palette (Classic Single-Column A4 CV) */
+  --print-paper: oklch(1 0 0);
+  --print-ink: oklch(0.180 0.015 258);
+  --print-body: oklch(0.240 0.014 258);
+  --print-muted: oklch(0.420 0.012 258);
+  --print-navy: oklch(0.345 0.108 252);
+  --print-rule: oklch(0.430 0.075 252);
+  --print-photo-bg: oklch(0.958 0.006 255);
+}
+
+:root[data-side="telecom"],
+.portfolio-face[data-side="telecom"] {
+  --accent-hue: 40;
+  --color-accent: oklch(0.735 0.170 46);
+  --color-accent-strong: oklch(0.515 0.195 38);
+  --color-accent-hover: oklch(0.560 0.195 40);
+  --color-accent-fg: oklch(0.985 0.005 40);
+  --color-accent-soft: color-mix(in oklch, var(--color-accent) 16%, transparent);
+  --color-accent-border: color-mix(in oklch, var(--color-accent) 42%, transparent);
+  --color-hero-role: oklch(0.845 0.115 52);
+  --color-accent-bright: oklch(0.790 0.155 48);
+  --color-ribbon-1: color-mix(in oklch, var(--color-accent-strong) 42%, transparent);
+  --color-ribbon-2: color-mix(in oklch, var(--color-accent) 16%, transparent);
+  --color-grad-cyan: oklch(0.780 0.155 62);
+  --color-grad-cobalt: oklch(0.635 0.195 38);
+  --color-grad-royal: oklch(0.490 0.165 28);
+  --color-grad-deep: oklch(0.245 0.065 32);
+  --color-grad-orb: color-mix(in oklch, var(--color-grad-cobalt) 44%, transparent);
+  --color-grad-halo: color-mix(in oklch, var(--color-grad-cobalt) 32%, transparent);
+  --color-grad-rim: color-mix(in oklch, var(--color-grad-cyan) 64%, transparent);
+}
+
+:root[data-side="design"],
+.portfolio-face[data-side="design"] {
+  --accent-hue: 258;
+  --color-accent: oklch(0.630 0.205 var(--accent-hue));
+  --color-accent-strong: oklch(0.510 0.220 var(--accent-hue));
+  --color-accent-hover: oklch(0.560 0.215 var(--accent-hue));
+  --color-accent-fg: oklch(0.985 0.004 258);
+  --color-accent-soft: color-mix(in oklch, var(--color-accent) 16%, transparent);
+  --color-accent-border: color-mix(in oklch, var(--color-accent) 42%, transparent);
+  --color-hero-role: oklch(0.840 0.115 var(--accent-hue));
+  --color-accent-bright: oklch(0.755 0.165 250);
+  --color-ribbon-1: color-mix(in oklch, var(--color-accent-strong) 44%, transparent);
+  --color-ribbon-2: color-mix(in oklch, var(--color-accent) 16%, transparent);
+  --color-grad-cyan: oklch(0.720 0.175 242);
+  --color-grad-cobalt: oklch(0.560 0.235 var(--accent-hue));
+  --color-grad-royal: oklch(0.450 0.215 264);
+  --color-grad-deep: oklch(0.240 0.095 266);
+  --color-grad-orb: color-mix(in oklch, var(--color-grad-cobalt) 46%, transparent);
+  --color-grad-halo: color-mix(in oklch, var(--color-grad-cobalt) 34%, transparent);
+  --color-grad-rim: color-mix(in oklch, var(--color-grad-cyan) 68%, transparent);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: oklch(0.985 0.004 258);
+  --color-surface: oklch(0.960 0.006 258);
+  --color-surface-2: oklch(0.925 0.010 258);
+  --color-surface-3: oklch(0.888 0.014 258);
+  --color-flip-backdrop: oklch(0.935 0.008 258);
+
+  --color-fg: oklch(0.185 0.018 258);
+  --color-muted: oklch(0.435 0.016 258);
+  --color-subtle: oklch(0.475 0.014 258);
+
+  --color-border: oklch(0.875 0.010 258);
+  --color-border-strong: oklch(0.785 0.018 258);
+
+  --color-glass-bg: color-mix(in oklch, var(--color-bg) 86%, transparent);
+  --color-glass-border: color-mix(in oklch, var(--color-fg) 8%, transparent);
+  --color-backdrop: color-mix(in oklch, oklch(0.15 0.02 258) 54%, transparent);
+
+  --color-section-alt-bg: color-mix(in oklch, var(--color-surface) 38%, transparent);
+  --color-card-glass: color-mix(in oklch, var(--color-bg) 86%, transparent);
+  --color-card-glass-deep: color-mix(in oklch, var(--color-surface) 88%, transparent);
+  --color-hero-summary: var(--color-muted);
+  --color-hero-scrim: radial-gradient(ellipse 68% 56% at 50% 56%, oklch(0.985 0.004 258 / 0.65) 0%, transparent 100%);
+  --shadow-text-lift: none;
+
+  --color-success: oklch(0.480 0.145 152);
+  --color-success-soft: color-mix(in oklch, var(--color-success) 11%, transparent);
+  --color-error: oklch(0.510 0.190 24);
+  --color-error-soft: color-mix(in oklch, var(--color-error) 11%, transparent);
+
+  --shadow-float: 0 18px 40px oklch(0.20 0.02 258 / 0.14);
+  --shadow-panel: 0 24px 64px oklch(0.20 0.02 258 / 0.18);
+  --shadow-header: 0 10px 28px oklch(0.20 0.02 258 / 0.08);
+  --shadow-card-hover: 0 16px 34px oklch(0.20 0.02 258 / 0.11);
+  --color-dock-bg: color-mix(in oklch, var(--color-bg) 90%, transparent);
+  --shadow-dock: 0 12px 32px oklch(0.20 0.02 258 / 0.16), 0 2px 8px oklch(0.20 0.02 258 / 0.08);
+
+  --color-folder-shell-bg: color-mix(in oklch, var(--color-accent) 10%, oklch(0.95 0.018 256 / 0.72));
+  --color-folder-shell-border: oklch(0.54 0.14 258 / 0.28);
+  --color-folder-shell-border-hover: oklch(0.48 0.20 258 / 0.58);
+  --color-folder-back: oklch(0.76 0.075 256 / 0.68);
+  --color-folder-back-border: oklch(0.52 0.14 258 / 0.26);
+  --color-folder-pocket-top: oklch(0.96 0.010 252 / 0.76);
+  --color-folder-pocket-mid: oklch(0.92 0.014 252 / 0.93);
+  --color-folder-pocket-bottom: oklch(0.89 0.018 252 / 0.98);
+  --color-folder-pocket-rim: oklch(1 0 0 / 0.85);
+  --color-folder-ink: oklch(0.32 0.15 258);
+  --color-folder-ink-strong: oklch(0.22 0.11 258);
+  --color-folder-ink-muted: oklch(0.42 0.13 258);
+  --color-folder-dot: oklch(0.47 0.215 258);
+  --color-folder-arrow-bg: oklch(1 0 0 / 0.46);
+  --color-folder-arrow-border: oklch(0.46 0.17 258 / 0.36);
+  --shadow-folder-doc: 0 10px 22px oklch(0.24 0.06 258 / 0.18);
+  --shadow-folder-pocket: 0 16px 32px oklch(0.22 0.06 258 / 0.14);
+
+  --color-stage-bg: oklch(0.972 0.008 256);
+  --color-stage-grid: oklch(0.40 0.08 258 / 0.08);
+  --color-stage-halo: radial-gradient(ellipse 72% 46% at 50% 0%, oklch(0.58 0.18 258 / 0.18) 0%, transparent 72%);
+  --color-stage-title-start: oklch(0.16 0.03 258);
+  --color-stage-title-end: oklch(0.45 0.06 258);
+  --color-stage-pill-bg: oklch(0.46 0.21 258);
+  --color-stage-pill-border: oklch(0.54 0.20 258 / 0.50);
+  --color-mosaic-tile-bg: oklch(0.94 0.012 256);
+  --color-mosaic-tile-border: oklch(0.46 0.14 258 / 0.24);
+  --color-mosaic-tile-border-hover: oklch(0.46 0.21 258 / 0.78);
+  --color-mosaic-slot-a: linear-gradient(145deg, oklch(0.91 0.04 258 / 0.92), oklch(0.84 0.06 256 / 0.95));
+  --color-mosaic-slot-b: linear-gradient(145deg, oklch(0.92 0.04 242 / 0.92), oklch(0.85 0.06 250 / 0.95));
+  --color-mosaic-slot-c: linear-gradient(145deg, oklch(0.90 0.04 268 / 0.92), oklch(0.84 0.05 260 / 0.95));
+  --color-mosaic-slot-d: linear-gradient(145deg, oklch(0.93 0.03 252 / 0.92), oklch(0.86 0.04 258 / 0.95));
+  --color-mosaic-slot-ink: oklch(0.36 0.12 258 / 0.64);
+  --shadow-mosaic-tile: 0 12px 28px oklch(0.22 0.06 258 / 0.14), 0 0 18px oklch(0.52 0.18 258 / 0.10);
+  --shadow-mosaic-hero: 0 18px 42px oklch(0.22 0.08 258 / 0.20), 0 0 32px oklch(0.52 0.20 258 / 0.24);
+  --shadow-mosaic-hover: 0 22px 46px oklch(0.20 0.08 258 / 0.26), 0 0 36px oklch(0.52 0.21 258 / 0.30);
+  --color-lightbox-scrim: oklch(0.06 0.014 258 / 0.94);
+  --color-lightbox-bar-bg: oklch(0.16 0.02 258 / 0.80);
+  --color-lightbox-bar-border: oklch(0.92 0.03 255 / 0.20);
+  --color-lightbox-fg: oklch(0.97 0.005 258);
+  --color-design-rule: oklch(0.24 0.02 258 / 0.28);
+  --color-design-poster-scrim: linear-gradient(180deg, transparent 48%, oklch(0.10 0.018 258 / 0.84) 100%);
+  --color-book-spine-shadow: linear-gradient(90deg, oklch(0.14 0.02 258 / 0.34) 0%, oklch(0.99 0 0 / 0.24) 10%, oklch(0.16 0.02 258 / 0.12) 22%, transparent 40%);
+  --color-book-pages-edge: linear-gradient(90deg, oklch(0.84 0.012 90) 0%, oklch(0.96 0.008 90) 45%, oklch(0.78 0.015 90) 100%);
+  --color-book-pages-line: oklch(0.45 0.02 258 / 0.32);
+  --color-book-shelf-glow: radial-gradient(ellipse at 50% 50%, oklch(0.58 0.18 258 / 0.16) 0%, transparent 72%);
+  --shadow-book-rest: 0 22px 42px -12px oklch(0.18 0.02 258 / 0.22), 0 8px 18px -6px oklch(0.18 0.02 258 / 0.12);
+  --shadow-book-hover: 0 30px 58px -12px oklch(0.18 0.02 258 / 0.28), 0 12px 26px -6px oklch(0.54 0.20 258 / 0.18);
+  --shadow-book-open: 0 32px 72px -16px oklch(0.14 0.02 258 / 0.36), 0 10px 26px -8px oklch(0.14 0.02 258 / 0.18);
+  --color-reader-scrim: oklch(0.94 0.01 258 / 0.90);
+  --color-reader-bar-bg: oklch(0.99 0.005 258 / 0.86);
+  --color-reader-bar-border: oklch(0.24 0.02 258 / 0.16);
+  --color-reader-fg: oklch(0.18 0.02 258);
+  --color-reader-muted: oklch(0.44 0.02 258);
+  --color-reader-gutter-right: linear-gradient(90deg, transparent 0%, oklch(0.14 0.02 258 / 0.12) 86%, oklch(0.12 0.02 258 / 0.24) 100%);
+  --color-reader-gutter-left: linear-gradient(270deg, transparent 0%, oklch(0.14 0.02 258 / 0.10) 88%, oklch(0.12 0.02 258 / 0.22) 100%);
+  --color-leaf-sheen: linear-gradient(90deg, oklch(0.99 0 0 / 0.28) 0%, transparent 36%, oklch(0.14 0.02 258 / 0.28) 100%);
+  --color-phone-bezel: linear-gradient(155deg, oklch(0.26 0.02 258), oklch(0.14 0.018 258));
+  --color-phone-bezel-edge: oklch(0.40 0.03 258 / 0.32);
+  --color-phone-notch: oklch(0.10 0.015 258);
+  --color-phone-screen-bg: oklch(0.99 0.004 258);
+  --color-phone-screen-surface: oklch(0.95 0.01 258);
+  --color-phone-screen-fg: oklch(0.16 0.02 258);
+  --color-phone-screen-muted: oklch(0.46 0.02 258);
+  --color-phone-screen-border: oklch(0.24 0.02 258 / 0.14);
+  --color-phone-avatar-bg: linear-gradient(135deg, oklch(0.50 0.21 258), oklch(0.38 0.16 274));
+  --shadow-phone: 0 24px 54px -16px oklch(0.18 0.03 258 / 0.28), 0 8px 20px -6px oklch(0.18 0.03 258 / 0.12);
+}
+
+[data-theme="light"][data-side="design"],
+[data-theme="light"] .portfolio-face[data-side="design"] {
+  --accent-hue: 258;
+  --color-accent: oklch(0.485 0.215 var(--accent-hue));
+  --color-accent-strong: oklch(0.445 0.215 var(--accent-hue));
+  --color-accent-hover: oklch(0.415 0.210 var(--accent-hue));
+  --color-accent-fg: oklch(0.985 0.004 258);
+  --color-accent-soft: color-mix(in oklch, var(--color-accent) 11%, transparent);
+  --color-accent-border: color-mix(in oklch, var(--color-accent) 34%, transparent);
+  --color-hero-role: var(--color-accent);
+  --color-accent-bright: var(--color-accent);
+  --color-ribbon-1: color-mix(in oklch, var(--color-accent) 20%, transparent);
+  --color-ribbon-2: color-mix(in oklch, var(--color-accent) 8%, transparent);
+  --color-grad-cyan: oklch(0.680 0.165 242);
+  --color-grad-cobalt: oklch(0.540 0.205 var(--accent-hue));
+  --color-grad-royal: oklch(0.460 0.185 264);
+  --color-grad-deep: oklch(0.840 0.060 258);
+  --color-grad-orb: color-mix(in oklch, var(--color-grad-cobalt) 20%, transparent);
+  --color-grad-halo: color-mix(in oklch, var(--color-grad-cobalt) 18%, transparent);
+  --color-grad-rim: color-mix(in oklch, var(--color-grad-cyan) 42%, transparent);
+}
+
+[data-theme="light"][data-side="telecom"],
+[data-theme="light"] .portfolio-face[data-side="telecom"] {
+  --accent-hue: 38;
+  --color-accent: oklch(0.510 0.185 36);
+  --color-accent-strong: oklch(0.470 0.190 34);
+  --color-accent-hover: oklch(0.430 0.185 34);
+  --color-accent-fg: oklch(0.985 0.005 40);
+  --color-accent-soft: color-mix(in oklch, var(--color-accent) 12%, transparent);
+  --color-accent-border: color-mix(in oklch, var(--color-accent) 36%, transparent);
+  --color-hero-role: var(--color-accent);
+  --color-accent-bright: var(--color-accent);
+  --color-ribbon-1: color-mix(in oklch, var(--color-accent) 22%, transparent);
+  --color-ribbon-2: color-mix(in oklch, var(--color-accent) 8%, transparent);
+  --color-grad-cyan: oklch(0.740 0.145 58);
+  --color-grad-cobalt: oklch(0.585 0.185 36);
+  --color-grad-royal: oklch(0.495 0.160 28);
+  --color-grad-deep: oklch(0.875 0.045 48);
+  --color-grad-orb: color-mix(in oklch, var(--color-grad-cobalt) 22%, transparent);
+  --color-grad-halo: color-mix(in oklch, var(--color-grad-cobalt) 18%, transparent);
+  --color-grad-rim: color-mix(in oklch, var(--color-grad-cyan) 42%, transparent);
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 9.5mm 14mm 9.5mm;
+
+    @top-left {
+      content: "";
+    }
+
+    @top-center {
+      content: "";
+    }
+
+    @top-right {
+      content: "";
+    }
+
+    @bottom-left {
+      content: "";
+    }
+
+    @bottom-center {
+      content: "";
+    }
+
+    @bottom-right {
+      content: "";
+    }
+  }
+}
